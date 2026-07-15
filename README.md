@@ -5,11 +5,16 @@ market — sector by sector, role by role — inspired by projects mapping AI's 
 US workforce. It ships with a polished **AI Readiness Assessment** that scores your career
 across five dimensions and returns a personalised action plan.
 
-**Two experiences, one static site:**
+**Three experiences, one static site:**
 
-1. **Job Explorer** (`index.html`) — an exposure index for 15 Indian occupations and 8
+1. **Job Explorer** (`index.html`) — an exposure index for 16 Indian occupations and 8
    sectors, with search, filtering, expandable detail, and animated data visualisations.
-2. **AI Readiness Assessment** (`assessment.html`) — an 8-question, multi-step quiz with a
+2. **Data Studio** (`visualize.html`) — the *same* dataset in four switchable formats so any
+   reader can grasp it their way: a big-picture **bubble map** (exposure × outlook × workforce,
+   split into four strategic quadrants), a **ranking**, a workforce **treemap** (squarified,
+   sized by people affected), and a driver **heatmap** (each role × routineness/digital/language).
+   Every mark has a hover tooltip; each view carries its own takeaways.
+3. **AI Readiness Assessment** (`assessment.html`) — an 8-question, multi-step quiz with a
    live gauge, five-dimension breakdown, and tailored recommendations.
 
 ## Highlights
@@ -47,11 +52,13 @@ The site is 100% static, so it deploys anywhere:
 ```
 .
 ├── index.html          # Landing page + Job Explorer
+├── visualize.html      # Data Studio (4 chart formats)
 ├── assessment.html     # AI Readiness Assessment
 ├── css/styles.css      # Design system (light/dark, responsive)
 └── js/
     ├── data.js         # Occupation & sector dataset + methodology
     ├── main.js         # Landing-page interactions & charts
+    ├── visualize.js    # Data Studio: bubble / rank / treemap / heatmap
     └── assessment.js   # Quiz engine, scoring & results
 ```
 
