@@ -91,6 +91,28 @@
     tl.appendChild(el);
   });
 
+  /* ---------- Stat quotes (Sources section) ---------- */
+  const sq = document.getElementById("statQuotes");
+  if (sq && typeof STAT_QUOTES !== "undefined") {
+    STAT_QUOTES.forEach((s) => {
+      const el = document.createElement("div");
+      el.className = "card stat-quote";
+      el.innerHTML = `<div class="q gradient-text">${s.stat}</div><p style="font-size:.9rem;color:var(--text-secondary);margin-top:8px">${s.text}</p><div class="c">— <a href="${s.url}" target="_blank" rel="noopener" style="color:var(--text-muted)">${s.source}</a></div>`;
+      sq.appendChild(el);
+    });
+  }
+
+  /* ---------- Sources list ---------- */
+  const sl = document.getElementById("sourcesList");
+  if (sl && typeof SOURCES !== "undefined") {
+    SOURCES.forEach((s, i) => {
+      const el = document.createElement("div");
+      el.className = "source-card";
+      el.innerHTML = `<div class="source-num">${i + 1}</div><div style="min-width:0"><h4>${s.title}</h4><p>${s.desc}</p><a href="${s.url}" target="_blank" rel="noopener">${s.label || "Read the source →"}</a></div>`;
+      sl.appendChild(el);
+    });
+  }
+
   /* ---------- Sector chips ---------- */
   const sectors = ["All", ...new Set(OCCUPATIONS.map((o) => o.sector))];
   const chipsWrap = document.getElementById("sectorChips");
@@ -142,12 +164,19 @@
               <p style="margin-bottom:12px"><strong style="color:var(--text-primary)">Core tasks:</strong> ${o.tasks}</p>
               <p style="margin-bottom:12px"><strong style="color:var(--text-primary)">Why this score:</strong> ${o.why}</p>
               <p><strong style="color:var(--text-primary)">Where it's heading:</strong> ${o.shift}</p>
+              ${o.source ? `<div class="exp-source"><span class="src-badge">Source</span> ${o.sourceUrl ? `<a href="${o.sourceUrl}" target="_blank" rel="noopener">${o.source}</a>` : o.source}</div>` : ""}
             </div>
             <div class="exp-facts">
               <div class="exp-fact"><span class="k">Exposure</span><span class="v" style="color:${exposureColor(o.score)}">${o.score}/100</span></div>
               <div class="exp-fact"><span class="k">Sector</span><span class="v">${o.sector}</span></div>
               <div class="exp-fact"><span class="k">India workforce</span><span class="v">${o.workforce}</span></div>
               <div class="exp-fact"><span class="k">Reshape horizon</span><span class="v">${o.horizon}</span></div>
+              ${o.factors ? `<div style="margin-top:8px"><div class="k" style="font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Exposure drivers</div>
+                <div class="driver-mini">
+                  <div class="dm-row"><span class="dm-k">Routine</span><span class="dm-track"><span class="dm-fill" data-score="${o.factors.routine}"></span></span><span class="dm-v">${o.factors.routine}</span></div>
+                  <div class="dm-row"><span class="dm-k">Digital</span><span class="dm-track"><span class="dm-fill" data-score="${o.factors.digital}"></span></span><span class="dm-v">${o.factors.digital}</span></div>
+                  <div class="dm-row"><span class="dm-k">Language</span><span class="dm-track"><span class="dm-fill" data-score="${o.factors.language}"></span></span><span class="dm-v">${o.factors.language}</span></div>
+                </div></div>` : ""}
             </div>
           </div>
         </div>`;
@@ -163,7 +192,7 @@
 
   /* ---------- Bar fill animation ---------- */
   function fillBars() {
-    document.querySelectorAll(".exp-fill, .bc-fill, .dial-bar > span").forEach((bar) => {
+    document.querySelectorAll(".exp-fill, .bc-fill, .dial-bar > span, .dm-fill").forEach((bar) => {
       const score = parseFloat(bar.dataset.score);
       const max = parseFloat(bar.dataset.max) || 100;
       const pct = Math.min(100, (score / max) * 100);

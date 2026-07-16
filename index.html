@@ -25,8 +25,8 @@
       <div class="nav-links">
         <a href="#explorer">Job Explorer</a>
         <a href="visualize.html">Data Studio</a>
-        <a href="#sectors">Sectors</a>
         <a href="#method">Methodology</a>
+        <a href="#sources">Sources</a>
       </div>
       <div class="nav-cta">
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light / dark">
@@ -45,7 +45,7 @@
       <div class="hero-content">
         <span class="eyebrow">India · AI &amp; Jobs · 2026</span>
         <h1 class="h-display balance">Which Indian jobs will <span class="gradient-text">AI reshape</span> — and which will endure?</h1>
-        <p class="lead">Inspired by the work mapping AI's impact on the American workforce, this is the India edition. Explore how generative AI is changing work across 15 occupations and 8 sectors — then find out where <em>your</em> career stands.</p>
+        <p class="lead">Inspired by the work mapping AI's impact on the American workforce, this is the India edition — grounded in research from the ILO, WEF, Goldman Sachs and NITI Aayog. Explore how AI is changing work across 40 occupations and 12 sectors, then find out where <em>your</em> career stands.</p>
         <div class="hero-actions">
           <a href="assessment.html" class="btn btn-primary btn-lg">
             Check my AI readiness
@@ -187,7 +187,7 @@
         <div class="reveal">
           <span class="eyebrow">Methodology &amp; honesty</span>
           <h2 class="balance" style="margin-bottom:20px">How the exposure index is built</h2>
-          <p class="lead" style="font-size:1.05rem;margin-bottom:20px">Each occupation is scored 0–100 by modelling its core tasks across three factors used in mainstream exposure research:</p>
+          <p class="lead" style="font-size:1.05rem;margin-bottom:20px">Each occupation is <strong>anchored to published exposure research</strong> — chiefly Goldman Sachs' per-occupation task-exposure table, cross-checked against the ILO and Eloundou et&nbsp;al. — then adjusted for the Indian task mix across three factors:</p>
           <div class="grid" style="gap:14px">
             <div class="card">
               <h3 style="font-size:1.1rem">1 · Routineness</h3>
@@ -215,10 +215,26 @@
             </ul>
           </div>
           <div class="disclaimer">
-            <strong>Illustrative model.</strong> Scores and workforce figures are directional estimates synthesised from public research (Eloundou et&nbsp;al. 2023; ILO 2023; NASSCOM sector notes; PLFS) to make the debate tangible. They are meant to inform reflection and reskilling decisions — not to be cited as precise statistics.
+            <strong>How to read the scores.</strong> Exposure scores anchor each role to published occupational-exposure research (see Sources below) and are adjusted for the Indian task mix; workforce figures come from NASSCOM, India's PLFS and industry bodies. Numbers are directional — meant to inform reskilling decisions, not to be cited as precise statistics.
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="section" id="sources" style="background:var(--surface-2)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Backed by research</span>
+        <h2 class="balance">The data behind this site</h2>
+        <p class="lead">Every exposure score and workforce figure traces back to public studies from the ILO, World Economic Forum, Goldman Sachs, leading academics and India's own statistics. Here's the evidence — read it yourself.</p>
+      </div>
+
+      <div class="grid grid-3 reveal" style="margin-bottom:40px" id="statQuotes"></div>
+
+      <h3 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:20px" class="reveal">Key sources &amp; citations</h3>
+      <div class="sources-grid reveal" id="sourcesList"></div>
     </div>
   </section>
 
@@ -244,6 +260,7 @@
           <div class="footer-links">
             <a href="assessment.html">AI Readiness Assessment</a>
             <a href="#method">How scoring works</a>
+            <a href="#sources">Sources &amp; citations</a>
           </div>
         </div>
       </div>

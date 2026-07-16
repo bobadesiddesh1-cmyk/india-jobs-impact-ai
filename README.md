@@ -62,15 +62,24 @@ The site is 100% static, so it deploys anywhere:
     └── assessment.js   # Quiz engine, scoring & results
 ```
 
-## Methodology & honesty
+## Methodology & sources
 
-Exposure scores (0–100) are modelled from three task-level factors — routineness,
-digital-native share, and language/analysis load — following the approach in mainstream
-exposure research (Eloundou et al. 2023; ILO 2023 generative-AI study; NASSCOM sector
-notes; PLFS). A **high score means a large share of *today's tasks* are automatable or
-augmentable by current AI — not that the occupation disappears.** Workforce figures are
-order-of-magnitude estimates for context. This is an independent educational project meant
-to inform reflection and reskilling, not to be cited as precise statistics.
+Exposure scores (0–100) for **40 occupations across 12 sectors** are **anchored to published
+research** and adjusted for the Indian task mix:
+
+- **Goldman Sachs (2023)** — per-occupation share of tasks exposed to AI automation
+  (Exhibit 5); the "300 million jobs" figure. Primary anchor for the ordering.
+- **ILO** Working Paper 96 (2023) & **ILO–NASK** Global Index (2025) — clerical work most
+  exposed; augmentation dominates; lower exposure in developing economies.
+- **Eloundou et al., "GPTs are GPTs" (2023)** — task-level LLM exposure by occupation.
+- **WEF Future of Jobs (2023, 2025)** — fastest declining/growing roles → the 5-year outlook.
+- **India workforce sizes** — NASSCOM, PLFS/MoSPI, UDISE+, NMC, INC, NITI Aayog, IBEF.
+
+Every source is linked on the site's **Sources** section and per-role in the Job Explorer.
+A **high score means a large share of *today's tasks* are automatable or augmentable by
+current AI — not that the occupation disappears.** Workforce figures are order-of-magnitude
+and overlap across categories (not summable). This is an independent educational project
+meant to inform reflection and reskilling, not to be cited as precise statistics.
 
 ## License
 

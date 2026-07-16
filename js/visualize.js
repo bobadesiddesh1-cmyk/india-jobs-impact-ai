@@ -74,7 +74,7 @@
     const xOf = (v) => pad.l + (v / 100) * plotW;
     const yOf = (v) => pad.t + (1 - v / 100) * plotH;
     const maxR = Math.sqrt(Math.max(...OCCUPATIONS.map((o) => o.workersM)));
-    const rOf = (m) => 8 + (Math.sqrt(m) / maxR) * 40;
+    const rOf = (m) => 6 + (Math.sqrt(m) / maxR) * 34;
 
     const svg = svgEl("svg", { class: "viz-svg", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Bubble chart of exposure versus outlook" });
 
@@ -113,7 +113,7 @@
       g.appendChild(svgEl("circle", { cx, cy, r, fill: exposureColor(o.score), "fill-opacity": 0.82 }));
       g.appendChild(svgEl("circle", { class: "viz-bubble-ring", cx, cy, r }));
       // direct-label the big workforces
-      if (o.workersM >= 3) {
+      if (o.workersM >= 9) {
         const lbl = txt(cx, cy - r - 5, shortName(o.name), "viz-bubble-label");
         lbl.setAttribute("text-anchor", "middle");
         svg.appendChild(lbl);
@@ -160,25 +160,32 @@
     const wrap = document.createElement("div");
     wrap.className = "treemap";
     const width = stage.clientWidth || 900;
-    const height = Math.max(420, Math.min(560, width * 0.56));
+    const height = Math.max(440, Math.min(600, width * 0.62));
     wrap.style.height = height + "px";
 
-    const items = [...OCCUPATIONS].sort((a, b) => b.workersM - a.workersM).map((o) => ({ value: o.workersM, o }));
+    // By broad sector, sized by workforce (agriculture dominates — that's the point)
+    const items = [...SECTOR_SUMMARY].sort((a, b) => b.workersM - a.workersM).map((s) => ({ value: s.workersM, s }));
     const cells = squarify(items, 0, 0, width, height);
 
     cells.forEach((c) => {
-      const o = c.o;
+      const s = c.s;
       const el = document.createElement("div");
       el.className = "tm-cell";
       el.style.left = c.x + "px"; el.style.top = c.y + "px";
       el.style.width = c.w + "px"; el.style.height = c.h + "px";
-      el.style.background = exposureColor(o.score);
-      const small = c.w < 120 || c.h < 62;
+      el.style.background = exposureColor(s.exposure);
+      const small = c.w < 130 || c.h < 60;
       el.innerHTML = `
-        <div class="tm-score">${o.score}</div>
-        <div class="tm-name" style="${small ? "font-size:.8rem" : ""}">${small ? shortName(o.name) : o.name}</div>
-        ${c.h > 74 ? `<div class="tm-sub">${o.workforce} · ${exposureBand(o.score)} exposure</div>` : ""}`;
-      bindTip(el, o);
+        <div class="tm-score">${s.exposure}</div>
+        <div class="tm-name" style="${small ? "font-size:.82rem" : ""}">${s.sector}</div>
+        ${c.h > 70 ? `<div class="tm-sub">${s.workers} workers · ${exposureBand(s.exposure)} exposure</div>` : ""}`;
+      const tip = `<span class="tt-name">${s.sector}</span>
+        <div class="tt-row"><span class="k">Avg exposure</span><span>${s.exposure}/100 · ${exposureBand(s.exposure)}</span></div>
+        <div class="tt-row"><span class="k">Workforce</span><span>~${s.workers}</span></div>
+        <div class="tt-row" style="margin-top:4px"><span>${s.note}</span></div>`;
+      el.addEventListener("mouseenter", (e) => showTip(tip, e));
+      el.addEventListener("mousemove", moveTip);
+      el.addEventListener("mouseleave", hideTip);
       wrap.appendChild(el);
       el.animate([{ opacity: 0, transform: "scale(.94)" }, { opacity: 1, transform: "scale(1)" }], { duration: 420, easing: "ease", fill: "backwards" });
     });
@@ -296,24 +303,24 @@
   function txt(x, y, s, cls) { const t = svgEl("text", { x, y, class: cls }); t.textContent = s; return t; }
   function shortName(n) {
     const map = {
-      "Data Entry & Back-Office Operators": "Data Entry",
-      "Voice & Chat Support (BPO)": "BPO Support",
-      "Content Writers & Copyeditors": "Content",
-      "Bookkeepers & Accounts Clerks": "Bookkeepers",
-      "Junior Software Developers": "Jr. Developers",
-      "Paralegals & Legal Researchers": "Paralegals",
-      "Telemarketing & Tele-sales": "Tele-sales",
-      "Graphic Designers (production)": "Designers",
-      "Financial & Market Analysts": "Analysts",
-      "HR & Recruitment Coordinators": "HR Coord.",
-      "Digital Marketers": "Marketers",
-      "School Teachers (K-12)": "Teachers",
-      "Nurses & Allied Health Workers": "Nurses",
-      "Electricians & Field Technicians": "Electricians",
+      "Farmers & Agricultural Workers": "Farmers",
+      "Factory & Production Workers": "Factory",
+      "Textile & Garment Workers": "Textile",
       "Construction & Skilled Labour": "Construction",
-      "Salon, Care & Hospitality Staff": "Care & Salon"
+      "Drivers, Delivery & Gig Workers": "Drivers & Gig",
+      "Salon, Care & Hospitality Staff": "Care & Salon",
+      "Domestic & Cleaning Workers": "Domestic",
+      "Electricians & Field Technicians": "Electricians",
+      "School Teachers (K-12)": "Teachers",
+      "Security Guards": "Security",
+      "Managers & Operations Leads": "Managers",
+      "Cashiers & Ticket Clerks": "Cashiers",
+      "Insurance & Real-estate Agents": "Agents",
+      "Data Entry & Back-Office Clerks": "Data Entry",
+      "Nurses & Allied Health Workers": "Nurses",
+      "Doctors & Physicians": "Doctors"
     };
-    return map[n] || n;
+    return map[n] || n.split("&")[0].split("(")[0].trim();
   }
 
   /* ---------- View config: title, sub, legend, insights ---------- */
@@ -342,13 +349,13 @@
     },
     treemap: {
       title: "Sized by people affected",
-      sub: "Each rectangle is an occupation, sized by how many Indians work in it and shaded by exposure. It reframes risk by human scale.",
+      sub: "Each rectangle is a broad sector, sized by India's workforce in it (PLFS/NASSCOM/IBEF) and shaded by average exposure. It reframes risk by human scale.",
       legend: expLegend,
       draw: drawTreemap,
       insights: [
-        { i: "🏗️", h: "The biggest blocks are low-exposure", p: "Construction, care and skilled trades dominate by headcount — and they're the least exposed. Most Indian workers are more insulated than headlines suggest." },
-        { i: "🎯", h: "High-exposure blocks are smaller but dense", p: "The bright high-exposure cells are concentrated white-collar roles — fewer people, but highly urban and vocal." },
-        { i: "⚖️", h: "Scale changes the story", p: "Ranking says 'IT is most exposed'. Sizing by people says 'but far more Indians work in resilient physical roles'. Both are true." }
+        { i: "🌾", h: "Agriculture dwarfs everything", p: "At ~46% of the workforce (PLFS), farming is India's largest employer by far — and among the least exposed. Most Indians work far from AI's reach." },
+        { i: "🏗️", h: "The big blocks are low-exposure", p: "Agriculture, construction, manufacturing and personal services dominate by headcount and sit low on exposure. India's physical majority is insulated." },
+        { i: "⚖️", h: "Scale changes the story", p: "Ranking says 'clerical work is most exposed'. Sizing by people says 'but vastly more Indians work in resilient physical roles'. Both are true." }
       ]
     },
     heatmap: {
